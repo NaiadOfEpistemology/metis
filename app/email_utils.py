@@ -20,6 +20,8 @@ Your verification code is:
 
 This code expires in 15 minutes.
 """)
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
-        smtp.login(EMAIL, EMAIL_PASSWORD)
-        smtp.send_message(msg)
+    smtp=smtplib.SMTP("smtp.gmail.com",587,timeout=10)
+    smtp.starttls()
+    smtp.login(EMAIL,EMAIL_PASSWORD)
+    smtp.send_message(msg)
+    smtp.quit()
